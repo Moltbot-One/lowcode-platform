@@ -2,6 +2,7 @@ package com.elcp.system.service;
 
 import com.elcp.common.BusinessException;
 import com.elcp.common.PageResult;
+import com.elcp.system.dto.MenuDTO;
 import com.elcp.system.dto.UserDTO;
 import com.elcp.system.entity.SysMenu;
 import com.elcp.system.entity.SysRoleMenu;
@@ -33,6 +34,7 @@ public class UserService {
     private final SysUserRoleRepository sysUserRoleRepository;
     private final SysRoleMenuRepository sysRoleMenuRepository;
     private final SysMenuRepository sysMenuRepository;
+    private final MenuService menuService;
     private final PasswordEncoder passwordEncoder;
 
     public PageResult<UserDTO> list(String keyword, Boolean status, Long tenantId, int page, int size) {
@@ -148,6 +150,10 @@ public class UserService {
                     .collect(Collectors.toList());
         }
 
+        List<MenuDTO> menuTree = roleIds.isEmpty()
+                ? List.of()
+                : menuService.getMenuTreeByRoleIds(roleIds);
+
         return UserDTO.builder()
                 .id(user.getId())
                 .username(user.getUsername())
@@ -163,6 +169,7 @@ public class UserService {
                 .tenantId(user.getTenantId())
                 .roleIds(roleIds)
                 .permissions(permissions)
+                .menus(menuTree)
                 .build();
     }
 }

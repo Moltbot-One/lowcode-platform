@@ -19,6 +19,7 @@ import {
   OfficeBuilding,
   ArrowDown,
   SwitchButton,
+  Close,
 } from '@element-plus/icons-vue'
 
 const route = useRoute()
@@ -102,8 +103,10 @@ function clickTag(tag: { path: string }) {
   router.push(tag.path)
 }
 
-async function handleLogout() {
-  await userStore.logout()
+async function handleLogout(command: string) {
+  if (command === 'logout') {
+    await userStore.logout()
+  }
 }
 </script>
 
